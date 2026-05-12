@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Print-ark - Ressourcebanken</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amber:  #C8892A;
+    --dark:   #111110;
+    --mid:    #3A3A38;
+    --lt:     #7A7A78;
+    --line:   #DDDAD0;
+    --bg:     #FAFAF7;
+    --green:  #4E8A58;
+    --h: 'Bricolage Grotesque', sans-serif;
+    --b: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #e8e5de;
+    font-family: var(--b);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 20px;
+  }
+
+  /* Controls (hidden on print) */
+  .controls {
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    background: #fff; padding: 16px 24px; box-shadow: 0 2px 12px rgba(0,0,0,.1);
+    width: 100%; max-width: 800px;
+  }
+  .controls label { font-family: var(--b); font-size: 13px; color: var(--mid); font-weight: 600; }
+  .controls input, .controls select, .controls textarea {
+    font-family: var(--b); font-size: 13px; color: var(--dark);
+    border: 1px solid var(--line); padding: 8px 12px; width: 100%;
+    background: var(--bg); outline: none;
+  }
+  .controls textarea { height: 80px; resize: vertical; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 200px; }
+  .btn-print {
+    background: var(--amber); color: var(--dark); padding: 12px 28px;
+    font-family: var(--b); font-size: 13px; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; border: none; cursor: pointer; white-space: nowrap;
+  }
+  .btn-print:hover { background: var(--dark); color: #fff; }
+
+  /* A4 CARD */
+  .a4 {
+    width: 794px;
+    min-height: 560px;
+    background: white;
+    box-shadow: 0 4px 32px rgba(0,0,0,.15);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Top accent bar */
+  .top-bar {
+    height: 6px;
+    background: var(--amber);
+    flex-shrink: 0;
+  }
+
+  /* Header */
+  .card-header {
+    background: var(--dark);
+    padding: 32px 40px 28px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .header-left { flex: 1; }
+  .header-tag {
+    font-family: var(--b); font-size: 10px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 10px;
+  }
+  .header-title {
+    font-family: var(--h); font-weight: 800; font-size: 2.2rem;
+    letter-spacing: -.03em; line-height: 1.05; color: #EAD9B8;
+  }
+  .header-date {
+    margin-top: 14px; display: flex; align-items: center; gap: 20px;
+  }
+  .date-item {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--b); font-size: 13px; color: rgba(255,255,255,.55);
+  }
+  .date-item svg { color: var(--amber); flex-shrink: 0; }
+  .header-logo {
+    font-family: var(--h); font-weight: 800; font-size: 13px;
+    letter-spacing: -.02em; color: rgba(255,255,255,.4); text-align: right;
+    flex-shrink: 0; line-height: 1.3;
+  }
+  .header-logo span { color: var(--amber); }
+
+  /* Body */
+  .card-body {
+    padding: 32px 40px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .body-left h2 {
+    font-family: var(--h); font-weight: 800; font-size: 1.1rem;
+    letter-spacing: -.02em; color: var(--dark); margin-bottom: 12px;
+  }
+  .body-left p {
+    font-family: var(--b); font-size: .9rem; color: var(--mid);
+    line-height: 1.7; margin-bottom: 20px;
+  }
+
+  .opgave-list { display: flex; flex-direction: column; gap: 2px; }
+  .opgave-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 10px 14px;
+    font-family: var(--b); font-size: .85rem; color: var(--dark);
+  }
+  .opgave-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber); flex-shrink: 0;
+  }
+
+  /* QR side */
+  .body-right {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .qr-box {
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 16px; display: flex; flex-direction: column;
+    align-items: center; gap: 10px; width: 100%;
+  }
+  .qr-label {
+    font-family: var(--b); font-size: 9px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--lt);
+    text-align: center;
+  }
+  .qr-img { width: 160px; height: 160px; }
+  .qr-url {
+    font-family: var(--b); font-size: 9px; color: var(--lt);
+    text-align: center; word-break: break-all; line-height: 1.5;
+  }
+  .step-mini { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  .step-mini-item {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--b); font-size: .75rem; color: var(--mid);
+  }
+  .step-mini-num {
+    width: 20px; height: 20px; background: var(--amber);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--h); font-weight: 800; font-size: .75rem;
+    color: var(--dark); flex-shrink: 0;
+  }
+
+  /* Footer */
+  .card-footer {
+    background: var(--bg); border-top: 1px solid var(--line);
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-school {
+    font-family: var(--b); font-size: 11px; color: var(--lt);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .footer-school svg { color: var(--amber); }
+  .footer-contact {
+    font-family: var(--b); font-size: 11px; color: var(--lt);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .footer-contact svg { color: var(--amber); }
+  .footer-spots {
+    font-family: var(--h); font-weight: 800; font-size: 1rem;
+    color: var(--dark); letter-spacing: -.02em;
+  }
+  .footer-spots span { color: var(--amber); }
+
+  /* Print */
+  @media print {
+    body { background: white; padding: 0; gap: 0; }
+    .controls { display: none !important; }
+    .a4 { width: 100%; box-shadow: none; page-break-after: avoid; }
+    .top-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .qr-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CONTROLS -->
+<div class="controls" id="controls">
+  <div class="field-group">
+    <label>Titel på opgave / dag</label>
+    <input id="ctrl-titel" type="text" value="Arbejdslørdag - 16. maj 2026" oninput="render()">
+  </div>
+  <div class="field-group">
+    <label>Dato og tid</label>
+    <input id="ctrl-dato" type="text" value="Lørdag 16. maj 2026 · kl. 9.00 – 14.00" oninput="render()">
+  </div>
+  <div class="field-group">
+    <label>Mødested</label>
+    <input id="ctrl-sted" type="text" value="Feldballe Friskole · Mød ved carporten" oninput="render()">
+  </div>
+  <div class="field-group" style="flex:2">
+    <label>Beskrivelse</label>
+    <textarea id="ctrl-beskr" oninput="render()">Fælles arbejdslørdag hvor vi løfter i flok. Arbejdsudvalget har forberedt konkrete opgaver til dagen - du vælger din opgave nedenfor ved tilmelding.</textarea>
+  </div>
+  <div class="field-group" style="flex:2">
+    <label>Opgaver (én per linje)</label>
+    <textarea id="ctrl-opgaver" oninput="render()">Male hegn ved boldbanen
+Rydde op i materialeskuret
+Anlæg af nyt blomsterbed
+Reparere bænke i uderum
+Rengøre vinduer på nordfacade
+Indsætte nye bogstaver på skilt</textarea>
+  </div>
+  <div class="field-group">
+    <label>Maks. deltagere</label>
+    <input id="ctrl-maks" type="number" value="80" oninput="render()">
+  </div>
+  <div class="field-group">
+    <label>Kontaktperson</label>
+    <input id="ctrl-kontakt" type="text" value="Thomas Kjerstein · tk@feldballe-friskole.dk" oninput="render()">
+  </div>
+  <div class="field-group" style="flex:2">
+    <label>Microsoft Forms URL (tilmeldingslink)</label>
+    <input id="ctrl-url" type="text" value="https://forms.office.com/INDSÆT-LINK-HER" oninput="render()">
+  </div>
+  <button class="btn-print" onclick="window.print()">🖨 Udskriv / Gem som PDF</button>
+</div>
+
+<!-- A4 PRINT CARD -->
+<div class="a4" id="print-card">
+  <div class="top-bar"></div>
+
+  <div class="card-header">
+    <div class="header-left">
+      <div class="header-tag" id="p-tag">Ressourcebanken · Arbejdslørdag</div>
+      <div class="header-title" id="p-titel">Arbejdslørdag - 16. maj 2026</div>
+      <div class="header-date">
+        <div class="date-item" id="p-dato">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Lørdag 16. maj 2026 · kl. 9.00 – 14.00
+        </div>
+        <div class="date-item" id="p-sted">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21C12 21 5 14.5 5 9a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Feldballe Friskole · Mød ved carporten
+        </div>
+      </div>
+    </div>
+    <div class="header-logo">Lærings<span>landskabet</span><br><span style="font-family:var(--b);font-size:9px;color:rgba(255,255,255,.25);font-weight:400;letter-spacing:.06em;text-transform:uppercase">Feldballe Friskole &amp; Børnehus</span></div>
+  </div>
+
+  <div class="card-body">
+    <div class="body-left">
+      <h2>Hvad sker der den dag?</h2>
+      <p id="p-beskr">Fælles arbejdslørdag hvor vi løfter i flok. Arbejdsudvalget har forberedt konkrete opgaver til dagen - du vælger din opgave ved tilmelding.</p>
+
+      <h2>Opgaver på dagen</h2>
+      <div class="opgave-list" id="p-opgaver">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+
+    <div class="body-right">
+      <div class="qr-box">
+        <div class="qr-label">Scan og tilmeld dig</div>
+        <img class="qr-img" id="p-qr" src="" alt="QR kode">
+        <div class="qr-url" id="p-url">forms.office.com/...</div>
+      </div>
+      <div class="step-mini">
+        <div class="step-mini-item"><div class="step-mini-num">1</div>Scan QR-koden</div>
+        <div class="step-mini-item"><div class="step-mini-num">2</div>Udfyld navn + email</div>
+        <div class="step-mini-item"><div class="step-mini-num">3</div>Modtag bekræftelse + kalender</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <div class="footer-school">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 22V14M12 14C12 10 8 6 4 5c0 4 3 8 8 9zM12 14C12 10 16 6 20 5c0 4-3 8-8 9z"/></svg>
+      Feldballe Friskole og Børnehus · Skovvejen 6, 8410 Rønde
+    </div>
+    <div class="footer-spots">Maks. <span id="p-maks">80</span> deltagere</div>
+    <div class="footer-contact" id="p-kontakt">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Thomas Kjerstein · tk@feldballe-friskole.dk
+    </div>
+  </div>
+</div>
+
+
+<script>
+function render() {
+  const titel   = document.getElementById('ctrl-titel').value;
+  const dato    = document.getElementById('ctrl-dato').value;
+  const sted    = document.getElementById('ctrl-sted').value;
+  const beskr   = document.getElementById('ctrl-beskr').value;
+  const opgaver = document.getElementById('ctrl-opgaver').value;
+  const maks    = document.getElementById('ctrl-maks').value;
+  const kontakt = document.getElementById('ctrl-kontakt').value;
+  const url     = document.getElementById('ctrl-url').value;
+
+  document.getElementById('p-titel').textContent = titel;
+  document.getElementById('p-beskr').textContent = beskr;
+  document.getElementById('p-maks').textContent  = maks;
+
+  // Date items
+  document.getElementById('p-dato').innerHTML = `
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    ${dato}`;
+  document.getElementById('p-sted').innerHTML = `
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21C12 21 5 14.5 5 9a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+    ${sted}`;
+
+  // Kontakt
+  document.getElementById('p-kontakt').innerHTML = `
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    ${kontakt}`;
+
+  // Opgave list
+  const list = document.getElementById('p-opgaver');
+  list.innerHTML = opgaver.split('\n').filter(l => l.trim()).map(o =>
+    `<div class="opgave-item"><div class="opgave-dot"></div>${o.trim()}</div>`
+  ).join('');
+
+  // QR code
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(url)}&color=111110&bgcolor=FAFAF7&margin=1`;
+  document.getElementById('p-qr').src = qrUrl;
+
+  // Truncate URL for display
+  let displayUrl = url.replace('https://','').replace('http://','');
+  if (displayUrl.length > 45) displayUrl = displayUrl.substring(0, 45) + '...';
+  document.getElementById('p-url').textContent = displayUrl;
+}
+
+render();
+</script>
+</body>
+</html>
