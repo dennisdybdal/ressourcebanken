@@ -1,0 +1,115 @@
+{
+  "arbejdslordage": [
+    {
+      "dato": "26. sep",
+      "aar": "2026 · Lørdag",
+      "tid": "kl. 9.00 – 14.00",
+      "sted": "Feldballe Friskole",
+      "beskrivelse": "Fælles arbejdslørdag med praktiske opgaver fra arbejdsudvalget. Du vælger din konkrete opgave 3 uger inden.",
+      "maks": 80,
+      "tilmeldte": 0,
+      "status": "aaben",
+      "form_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=JFnANUxTsUybtSRDj3agFi_HK5DKJ4ZCpu3pL2a8JTpUQ0tDTlRFWDRTOE9BSTBTTFZVVU00N0dTSC4u",
+      "image": "images/galleri-489380221.jpg"
+    },
+    {
+      "dato": "14. nov",
+      "aar": "2026 · Lørdag",
+      "tid": "kl. 9.00 – 14.00",
+      "sted": "Feldballe Friskole",
+      "beskrivelse": "Fælles arbejdslørdag med praktiske opgaver fra arbejdsudvalget. Du vælger din konkrete opgave 3 uger inden.",
+      "maks": 80,
+      "tilmeldte": 0,
+      "status": "aaben",
+      "form_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=JFnANUxTsUybtSRDj3agFi_HK5DKJ4ZCpu3pL2a8JTpUQ0tDTlRFWDRTOE9BSTBTTFZVVU00N0dTSC4u",
+      "image": "images/galleri-489380221.jpg"
+    },
+    {
+      "dato": "9. maj",
+      "aar": "2027 · Lørdag",
+      "tid": "kl. 9.00 – 14.00",
+      "sted": "Feldballe Friskole",
+      "beskrivelse": "Fælles arbejdslørdag med praktiske opgaver fra arbejdsudvalget. Du vælger din konkrete opgave 3 uger inden.",
+      "maks": 80,
+      "tilmeldte": 0,
+      "status": "aaben",
+      "form_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=JFnANUxTsUybtSRDj3agFi_HK5DKJ4ZCpu3pL2a8JTpUQ0tDTlRFWDRTOE9BSTBTTFZVVU00N0dTSC4u",
+      "image": "images/galleri-489380221.jpg"
+    }
+  ],
+  "projekter": [
+    {
+      "num": "Projekt 01",
+      "titel": "Afvikling af juletræstænding",
+      "tidsramme": "November 2026",
+      "beskrivelse": "Planlæg og afvikl den årlige juletræstænding for børn, forældre, personale og lokalsamfundet. Opgaven dækker program, koordinering med børnekor, indkøb, servering af gløgg og æbleskiver, opstilling og oprydning.",
+      "formål": "Skabe en hyggelig og stemningsfuld eftermiddag med fællesskab og julestemning på tværs af hele huset.",
+      "mål": "Arrangementet afvikles sikkert og i god stemning · Alle opgaver løses og servering fungerer · Kort evaluering og vidensdeling til næste år",
+      "leverance": "Gennemført juletræstænding + overleveringsnotat til næste år",
+      "deadline": "17. november 2026",
+      "opstartsmøde": "15. september 2026 kl. 19.00",
+      "sted": "Feldballe Friskole, Feldballe Bygade 9, 8410 Rønde",
+      "dagsorden": "19.00 Velkomst og intro til Ressourcebanken · 19.10 Præsentation af alle 3 projekter · 19.30 Gruppearbejde: lær hinanden at kende, afstem forventninger, vælg tovholder, planlæg første arbejdsmøde · 20.20 Fælles opsamling · 20.35 Praktisk info og næste skridt · 20.45 Uformel netværk · 21.00 Afslutning",
+      "kontakt": "Ressourcebanken",
+      "kontakt_email": "ressourcebanken@feldballe-friskole.dk",
+      "info_url": "#",
+      "roller": [
+        { "navn": "Koordinering og program", "timer": "~2 timer", "pladser": 2, "taget": 0 },
+        { "navn": "Indkøb og opstilling",    "timer": "~2 timer", "pladser": 2, "taget": 0 },
+        { "navn": "Afvikling og servering",  "timer": "~3 timer", "pladser": 3, "taget": 0 },
+        { "navn": "Oprydning",               "timer": "~1 time",  "pladser": 2, "taget": 0 }
+      ],
+      "status": "aaben",
+      "form_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=JFnANUxTsUybtSRDj3agFi_HK5DKJ4ZCpu3pL2a8JTpUNTBSQU1GRFdUWVlKQlBHMlNITFNCWDJQTS4u",
+      "image": "images/boller-event.jpg"
+    },
+    {
+      "num": "Projekt 02",
+      "titel": "Velkomst af nye forældre",
+      "tidsramme": "Efterår 2026",
+      "beskrivelse": "Undersøg hvordan nye forældre oplever deres første tid på skolen og i børnehuset. Lav interviews med nye og erfarne forældre og udvikl introduktionsmateriale – fx folder, visuel oversigt eller guidet rundvisning.",
+      "formål": "Give nye forældre en nærværende, enkel og meningsfuld introduktion til fællesskabet, skolens værdier og hverdag.",
+      "mål": "Materialet modtages positivt · Min. én testgennemgang gennemføres med nye forældre · Kan opdateres og bruges igen fremover",
+      "leverance": "Introduktionsmateriale (folder, digital guide eller guidet rundvisning) klar til brug",
+      "deadline": "Fastsættes ved opstartsmøde",
+      "opstartsmøde": "15. september 2026 kl. 19.00",
+      "sted": "Feldballe Friskole, Feldballe Bygade 9, 8410 Rønde",
+      "dagsorden": "19.00 Velkomst og intro til Ressourcebanken · 19.10 Præsentation af alle 3 projekter · 19.30 Gruppearbejde: lær hinanden at kende, afstem forventninger, vælg tovholder, planlæg første arbejdsmøde · 20.20 Fælles opsamling · 20.35 Praktisk info og næste skridt · 20.45 Uformel netværk · 21.00 Afslutning",
+      "kontakt": "Ressourcebanken",
+      "kontakt_email": "ressourcebanken@feldballe-friskole.dk",
+      "info_url": "#",
+      "roller": [
+        { "navn": "Indsamling af input og erfaringer", "timer": "~6 timer", "pladser": 2, "taget": 0 },
+        { "navn": "Design og opsætning af materiale",  "timer": "~6 timer", "pladser": 1, "taget": 0 },
+        { "navn": "Afprøvning og justering",           "timer": "~4 timer", "pladser": 1, "taget": 0 }
+      ],
+      "status": "aaben",
+      "form_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=JFnANUxTsUybtSRDj3agFi_HK5DKJ4ZCpu3pL2a8JTpUNTBSQU1GRFdUWVlKQlBHMlNITFNCWDJQTS4u",
+      "image": "images/faellesskab-solnedgang.jpg"
+    },
+    {
+      "num": "Projekt 03",
+      "titel": "Signal i støjen",
+      "tidsramme": "Efterår 2026",
+      "beskrivelse": "Forældre modtager i dag et ugentligt nyhedsbrev fra skolen og SFO, et månedligt fra børnehuset og løbende fælles e-mails. Det giver informationsoverload - og vigtige budskaber drukner. Projektet kortlægger hvad der kommunikeres i dag, hvad forældre faktisk læser og husker, og udvikler konkrete forslag til en skarpere, mere fokuseret kommunikation.",
+      "formål": "Styrke den klare, overskuelige og tillidsfulde kommunikation mellem Læringslandskabet og forældre.",
+      "mål": "Min. 2 kommunikationsgreb afprøves · Simple retningslinjer udformes · Min. 10 forældre inddrages i processen",
+      "leverance": "Konkrete forslag til skarpere kommunikation afleveret til ledelsen",
+      "deadline": "Fastsættes ved opstartsmøde",
+      "opstartsmøde": "15. september 2026 kl. 19.00",
+      "sted": "Feldballe Friskole, Feldballe Bygade 9, 8410 Rønde",
+      "dagsorden": "19.00 Velkomst og intro til Ressourcebanken · 19.10 Præsentation af alle 3 projekter · 19.30 Gruppearbejde: lær hinanden at kende, afstem forventninger, vælg tovholder, planlæg første arbejdsmøde · 20.20 Fælles opsamling · 20.35 Praktisk info og næste skridt · 20.45 Uformel netværk · 21.00 Afslutning",
+      "kontakt": "Ressourcebanken",
+      "kontakt_email": "ressourcebanken@feldballe-friskole.dk",
+      "info_url": "#",
+      "roller": [
+        { "navn": "Observation og datainput",                       "timer": "~4 timer", "pladser": 2, "taget": 0 },
+        { "navn": "Dialog og feedback fra forældre",                "timer": "~6 timer", "pladser": 2, "taget": 0 },
+        { "navn": "Udvikling af forslag og kommunikationsmateriale", "timer": "~6 timer", "pladser": 1, "taget": 0 }
+      ],
+      "status": "aaben",
+      "form_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=JFnANUxTsUybtSRDj3agFi_HK5DKJ4ZCpu3pL2a8JTpUNTBSQU1GRFdUWVlKQlBHMlNITFNCWDJQTS4u",
+      "image": "images/galleri-494983813.jpg"
+    }
+  ]
+}
