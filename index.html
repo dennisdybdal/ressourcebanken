@@ -330,6 +330,11 @@
   .proj-meta-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .proj-meta-value { font-size: 13px; color: var(--text); font-weight: 500; line-height: 1.4; }
   .proj-roles-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .proj-section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+  .proj-section-text { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 8px; }
+  .proj-list { margin: 0 0 12px 0; padding-left: 18px; }
+  .proj-list li { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 4px; }
+  .proj-leder-note { font-style: italic; color: var(--muted); margin-top: 12px; font-size: 12px; }
   .proj-footer {
     padding: 14px 24px;
     border-top: 1px solid var(--border);
@@ -472,8 +477,12 @@ document.getElementById("proj-grid").innerHTML = PROJEKTER.map(p => {
       </div>`;
   }).join("");
 
+  const anchorId = p.num.toLowerCase().replace(" ", "-");
+  const dagsorden = p.dagsorden ? p.dagsorden.split(" · ").map(pt => `<li>${pt}</li>`).join("") : "";
+  const maal = p.mål ? p.mål.split(" · ").map(m => `<li>${m}</li>`).join("") : "";
+
   return `
-    <div class="proj-card">
+    <div class="proj-card" id="${anchorId}">
       <div class="proj-header" ${p.image ? `style="background: linear-gradient(rgba(23,83,42,0.45), rgba(23,83,42,0.45)), url('${p.image}') center/cover"` : ""}>
         <div class="proj-num">${p.num}</div>
         <div class="proj-title">${p.titel}</div>
@@ -481,6 +490,8 @@ document.getElementById("proj-grid").innerHTML = PROJEKTER.map(p => {
       </div>
       <div class="proj-body">
         <p class="proj-desc">${p.beskrivelse}</p>
+        ${p.formål ? `<div class="proj-section-label">Formål</div><p class="proj-section-text">${p.formål}</p>` : ""}
+        ${maal ? `<div class="proj-section-label">Mål</div><ul class="proj-list">${maal}</ul>` : ""}
         <div class="proj-meta-grid">
           <div class="proj-meta-item">
             <span class="proj-meta-label">Opstartsmøde</span>
@@ -491,8 +502,8 @@ document.getElementById("proj-grid").innerHTML = PROJEKTER.map(p => {
             <span class="proj-meta-value">${p.leverance}</span>
           </div>
         </div>
-        <div class="proj-roles-label">Roller og timeforbrug</div>
-        <div class="proj-roles">${rolesHtml}</div>
+        ${dagsorden ? `<div class="proj-section-label">Dagsorden for opstartsmøde</div><ul class="proj-list">${dagsorden}</ul>` : ""}
+        <p class="proj-section-text proj-leder-note">Projektgruppen aftaler selv arbejdsfordeling og vælger 1-2 projektledere ved opstartsmødet.</p>
       </div>
       <div class="proj-footer">
         ${aaben
